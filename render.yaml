@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: fraudlens
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    # Access logs are off because history searches appear in query strings.
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: DATABASE_PATH
+        value: /tmp/fraudlens.db
