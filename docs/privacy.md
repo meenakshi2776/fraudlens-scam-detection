@@ -10,6 +10,10 @@
 
 The full message or address is never written to disk. Expired rows are deleted at startup and whenever history is read or written. SQLite's `secure_delete` overwrites removed rows.
 
+## Streamlit version
+
+This version writes nothing to disk. The current message, its result and the scan history stay in server memory until the session ends. Streamlit's usage statistics are turned off, though the host may keep its own visitor logs.
+
 ## Sessions
 
 A random token in an `HttpOnly`, `SameSite=Strict` session cookie links a browser to its history. Only a SHA-256 hash of the token is stored. There are no accounts.

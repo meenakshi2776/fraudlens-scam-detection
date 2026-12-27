@@ -40,7 +40,7 @@ Fake job offers, KYC warnings, UPI requests, parcel texts and lottery messages r
 
 ## Technology
 
-Python 3.13, scikit-learn, pandas, NumPy, FastAPI, Jinja templates, plain JavaScript and CSS, SQLite, Pytest. Hosted on Render.
+Python 3.13, scikit-learn, pandas, NumPy, FastAPI, Jinja templates, plain JavaScript and CSS, SQLite, Streamlit (second interface), Pytest. Hosted on Render.
 
 ## How it works
 
@@ -96,6 +96,7 @@ app/            web application
   services/     analysers, rules, scoring, advice, history
   templates/    HTML pages
   static/       styles, scripts, fonts
+streamlit_app/  Streamlit version of the interface
 ml/
   data/         download, cleaning, grouping, splitting
   text/, url/   preprocessing and features
@@ -139,6 +140,17 @@ See [docs/testing.md](docs/testing.md).
 ### Deployment
 
 `render.yaml` describes the hosted service. See [docs/deployment.md](docs/deployment.md).
+
+### Streamlit version
+
+`streamlit_app/` is a second interface written entirely in Python. It uses the same models, rules and scoring as the main app.
+
+```bash
+pip install -r streamlit_app/requirements.txt
+streamlit run streamlit_app/main.py
+```
+
+![Streamlit version](screenshots/streamlit.png)
 
 ## Privacy and security
 

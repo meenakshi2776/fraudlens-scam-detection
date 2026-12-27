@@ -32,4 +32,15 @@ The app needs one long-running Python process with about 200 MB of memory. Rende
 
 Pushes to `main` deploy automatically only when the Render account is connected to GitHub. Otherwise, choose **Manual Deploy > Deploy latest commit** in the Render dashboard. To update the models, rerun the scripts in [ml_pipeline.md](ml_pipeline.md#reproducing-the-models) and commit the files in `models/`.
 
+## Streamlit version
+
+`streamlit_app/` deploys separately on [Streamlit Community Cloud](https://share.streamlit.io):
+
+1. Sign in with GitHub and choose **Create app**.
+2. Set the repository to `meenakshi2776/fraudlens-scam-detection`, the branch to `main` and the main file to `streamlit_app/main.py`.
+3. Under **Advanced settings**, choose Python 3.13.
+4. Select **Deploy**.
+
+Dependencies come from `streamlit_app/requirements.txt`. No secrets are needed.
+
 Maintained by Meenakshi Singanamala.

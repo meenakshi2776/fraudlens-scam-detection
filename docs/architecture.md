@@ -42,6 +42,7 @@ sequenceDiagram
 | `app/routes/` | Pages and JSON API |
 | `app/services/` | Analysers, rules, scoring, advice, history |
 | `app/templates/`, `app/static/` | Pages, styles, JavaScript modules |
+| `streamlit_app/` | Second interface in Streamlit, using the same analysers |
 | `ml/data/` | Dataset download, cleaning, splitting |
 | `ml/text/`, `ml/url/` | Preprocessing and features, shared by training and the app |
 | `ml/training/` | Training, evaluation, threshold checks |
@@ -51,7 +52,8 @@ sequenceDiagram
 ## Decisions
 
 - **One service.** Models load in under a second and use about 200 MB, so a separate model server would add cost without benefit.
-- **FastAPI with plain templates, not Streamlit.** Highlighting phrases, consent controls and mobile navigation need control over the markup. There is no frontend build step.
+- **FastAPI with plain templates for the main app.** Highlighting phrases, consent controls and mobile navigation need control over the markup. There is no frontend build step.
+- **Streamlit as a second interface.** It calls `app.services.engine` directly, so both versions give the same result. It has no database: history lives in the session.
 - **SQLite.** History is short-lived and belongs to one session. The free host has no persistent disk, which suits data that expires in a day.
 - **Models in Git.** The two models and two host lists total about 5 MB, so deployment needs no download step.
 - **No outbound requests.** The analysers never contact submitted addresses. A test blocks the network and checks this.
