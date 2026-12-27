@@ -1,0 +1,205 @@
+{
+  "selected_model": "Logistic Regression | words+bigrams | C=3",
+  "scikit_learn": "1.9.1",
+  "split_rows": {
+    "train": 36012,
+    "val": 7783,
+    "test": 7707
+  },
+  "validation_pr_auc": {
+    "Logistic Regression | words | C=0.3": 0.9742,
+    "Logistic Regression | words | C=1": 0.9797,
+    "Logistic Regression | words | C=3": 0.9818,
+    "Logistic Regression | words | C=10": 0.9825,
+    "Multinomial Naive Bayes | words | alpha=0.05": 0.9801,
+    "Multinomial Naive Bayes | words | alpha=0.3": 0.9798,
+    "Multinomial Naive Bayes | words | alpha=1": 0.9771,
+    "Linear SVM | words | C=0.1": 0.9807,
+    "Linear SVM | words | C=0.3": 0.9824,
+    "Linear SVM | words | C=1": 0.9814,
+    "Logistic Regression | words+bigrams | C=0.3": 0.9781,
+    "Logistic Regression | words+bigrams | C=1": 0.9824,
+    "Logistic Regression | words+bigrams | C=3": 0.9847,
+    "Logistic Regression | words+bigrams | C=10": 0.9853,
+    "Multinomial Naive Bayes | words+bigrams | alpha=0.05": 0.9794,
+    "Multinomial Naive Bayes | words+bigrams | alpha=0.3": 0.9792,
+    "Multinomial Naive Bayes | words+bigrams | alpha=1": 0.9779,
+    "Linear SVM | words+bigrams | C=0.1": 0.9835,
+    "Linear SVM | words+bigrams | C=0.3": 0.9848,
+    "Linear SVM | words+bigrams | C=1": 0.984
+  },
+  "validation_best_per_family": {
+    "Logistic Regression | words+bigrams | C=10": {
+      "rows": 7783,
+      "accuracy": 0.9603,
+      "precision": 0.9452,
+      "recall": 0.9345,
+      "f1": 0.9398,
+      "confusion": {
+        "tn": 5061,
+        "fp": 140,
+        "fn": 169,
+        "tp": 2413
+      },
+      "roc_auc": 0.9919,
+      "pr_auc": 0.9853,
+      "brier": 0.0306
+    },
+    "Multinomial Naive Bayes | words | alpha=0.05": {
+      "rows": 7783,
+      "accuracy": 0.9446,
+      "precision": 0.9598,
+      "recall": 0.8695,
+      "f1": 0.9124,
+      "confusion": {
+        "tn": 5107,
+        "fp": 94,
+        "fn": 337,
+        "tp": 2245
+      },
+      "roc_auc": 0.9891,
+      "pr_auc": 0.9801,
+      "brier": 0.0411
+    },
+    "Linear SVM | words+bigrams | C=0.3": {
+      "rows": 7783,
+      "accuracy": 0.9588,
+      "precision": 0.9467,
+      "recall": 0.928,
+      "f1": 0.9372,
+      "confusion": {
+        "tn": 5066,
+        "fp": 135,
+        "fn": 186,
+        "tp": 2396
+      },
+      "roc_auc": 0.9917,
+      "pr_auc": 0.9848,
+      "brier": 0.0305
+    }
+  },
+  "test": {
+    "rows": 7707,
+    "accuracy": 0.959,
+    "precision": 0.9347,
+    "recall": 0.942,
+    "f1": 0.9384,
+    "confusion": {
+      "tn": 4986,
+      "fp": 168,
+      "fn": 148,
+      "tp": 2405
+    },
+    "roc_auc": 0.9903,
+    "pr_auc": 0.9803,
+    "brier": 0.0331
+  },
+  "test_by_source": {
+    "dak_sms (legitimate)": {
+      "rows": 93,
+      "correct": 0.7419
+    },
+    "email_ceas08 (legitimate)": {
+      "rows": 2395,
+      "correct": 0.9791
+    },
+    "email_enron (legitimate)": {
+      "rows": 677,
+      "correct": 0.9852
+    },
+    "email_nazario (scam)": {
+      "rows": 219,
+      "correct": 0.9909
+    },
+    "email_nigerian_fraud (scam)": {
+      "rows": 445,
+      "correct": 0.982
+    },
+    "email_spamassassin (legitimate)": {
+      "rows": 620,
+      "correct": 0.9871
+    },
+    "exais_sms (legitimate)": {
+      "rows": 398,
+      "correct": 0.9196
+    },
+    "imc25_smishing (scam)": {
+      "rows": 1734,
+      "correct": 0.9296
+    },
+    "india_sms (legitimate)": {
+      "rows": 170,
+      "correct": 0.9588
+    },
+    "philippines_sms (legitimate)": {
+      "rows": 147,
+      "correct": 0.9116
+    },
+    "philippines_sms (scam)": {
+      "rows": 71,
+      "correct": 0.9155
+    },
+    "uci_sms (legitimate)": {
+      "rows": 654,
+      "correct": 0.9633
+    },
+    "uci_sms (scam)": {
+      "rows": 84,
+      "correct": 0.881
+    }
+  },
+  "leave_one_source_out": {
+    "dak_sms (legitimate)": {
+      "rows": 553,
+      "correct": 0.132
+    },
+    "email_ceas08 (legitimate)": {
+      "rows": 16529,
+      "correct": 0.9291
+    },
+    "email_enron (legitimate)": {
+      "rows": 4475,
+      "correct": 0.9012
+    },
+    "email_nazario (scam)": {
+      "rows": 1415,
+      "correct": 0.7682
+    },
+    "email_nigerian_fraud (scam)": {
+      "rows": 2877,
+      "correct": 0.3723
+    },
+    "email_spamassassin (legitimate)": {
+      "rows": 3992,
+      "correct": 0.9682
+    },
+    "exais_sms (legitimate)": {
+      "rows": 2699,
+      "correct": 0.505
+    },
+    "imc25_smishing (scam)": {
+      "rows": 11326,
+      "correct": 0.3866
+    },
+    "india_sms (legitimate)": {
+      "rows": 1068,
+      "correct": 0.8596
+    },
+    "philippines_sms (legitimate)": {
+      "rows": 889,
+      "correct": 0.3926
+    },
+    "philippines_sms (scam)": {
+      "rows": 633,
+      "correct": 0.7536
+    },
+    "uci_sms (legitimate)": {
+      "rows": 4453,
+      "correct": 0.8561
+    },
+    "uci_sms (scam)": {
+      "rows": 593,
+      "correct": 0.6054
+    }
+  }
+}
