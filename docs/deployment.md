@@ -34,7 +34,7 @@ Pushes to `main` deploy automatically only when the Render account is connected 
 
 ## Streamlit version
 
-`streamlit_app/` deploys separately on [Streamlit Community Cloud](https://share.streamlit.io):
+The Streamlit version runs at https://fraudlens-scam-detection.streamlit.app. `streamlit_app/` deploys separately on [Streamlit Community Cloud](https://share.streamlit.io):
 
 1. Sign in with GitHub and choose **Create app**.
 2. Set the repository to `meenakshi2776/fraudlens-scam-detection`, the branch to `main` and the main file to `streamlit_app/main.py`.

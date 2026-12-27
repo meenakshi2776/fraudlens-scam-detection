@@ -2,9 +2,10 @@
 
 **Detect suspicious messages. Understand the risks. Stay safer online.**
 
-Live application: https://fraudlens-bxsd.onrender.com
+- **Live application:** https://fraudlens-bxsd.onrender.com
+- **Streamlit version:** https://fraudlens-scam-detection.streamlit.app
 
-The free host sleeps when idle, so the first visit can take up to a minute.
+Both run on free hosting that sleeps when idle, so the first visit can take a minute.
 
 ![FraudLens home page](screenshots/home.png)
 
@@ -144,6 +145,8 @@ See [docs/testing.md](docs/testing.md).
 ### Streamlit version
 
 `streamlit_app/` is a second interface written entirely in Python. It uses the same models, rules and scoring as the main app.
+
+Open it at https://fraudlens-scam-detection.streamlit.app, or run it locally:
 
 ```bash
 pip install -r streamlit_app/requirements.txt
