@@ -30,6 +30,6 @@ The app needs one long-running Python process with about 200 MB of memory. Rende
 2. In Render, choose **New > Blueprint** and select the fork.
 3. Open `/api/health` on the new address. It should return `{"status": "ok"}`.
 
-Pushes to `main` deploy automatically. To update the models, rerun the scripts in [ml_pipeline.md](ml_pipeline.md#reproducing-the-models) and commit the files in `models/`.
+Pushes to `main` deploy automatically only when the Render account is connected to GitHub. Otherwise, choose **Manual Deploy > Deploy latest commit** in the Render dashboard. To update the models, rerun the scripts in [ml_pipeline.md](ml_pipeline.md#reproducing-the-models) and commit the files in `models/`.
 
 Maintained by Meenakshi Singanamala.
