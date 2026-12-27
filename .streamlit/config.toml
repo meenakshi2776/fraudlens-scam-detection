@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#0b4a59"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#edf3f3"
+textColor = "#16252b"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Error details can contain what a user pasted.
+showErrorDetails = "none"
+toolbarMode = "minimal"
