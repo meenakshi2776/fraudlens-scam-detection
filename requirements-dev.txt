@@ -1,0 +1,8 @@
+-r requirements.txt
+httpx2==2.13.1
+matplotlib==3.11.2
+nbconvert
+ipykernel
+pandas==3.0.5
+pytest==9.1.1
+ruff

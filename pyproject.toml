@@ -1,0 +1,18 @@
+[project]
+name = "fraudlens"
+version = "1.0.0"
+description = "Everyday scam and fraud detection assistant"
+authors = [{ name = "Meenakshi Singanamala" }]
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
