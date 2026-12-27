@@ -1,0 +1,153 @@
+{
+  "selected_model": "Gradient Boosting | learning_rate=0.05 | max_leaf_nodes=31",
+  "scikit_learn": "1.9.1",
+  "split_rows": {
+    "train": 55234,
+    "val": 11732,
+    "test": 11733
+  },
+  "validation_pr_auc": {
+    "Logistic Regression | C=0.1": 0.9044,
+    "Logistic Regression | C=1": 0.9047,
+    "Logistic Regression | C=10": 0.9047,
+    "Random Forest | min_samples_leaf=2": 0.9579,
+    "Random Forest | min_samples_leaf=10": 0.9558,
+    "Gradient Boosting | learning_rate=0.05 | max_leaf_nodes=31": 0.9616,
+    "Gradient Boosting | learning_rate=0.1 | max_leaf_nodes=31": 0.9613,
+    "Gradient Boosting | learning_rate=0.1 | max_leaf_nodes=63": 0.9615
+  },
+  "validation_best_per_family": {
+    "Logistic Regression | C=1": {
+      "rows": 11732,
+      "accuracy": 0.8118,
+      "precision": 0.8407,
+      "recall": 0.7642,
+      "f1": 0.8006,
+      "confusion": {
+        "tn": 5091,
+        "fp": 840,
+        "fn": 1368,
+        "tp": 4433
+      },
+      "roc_auc": 0.8946,
+      "pr_auc": 0.9047,
+      "brier": 0.1305
+    },
+    "Random Forest | min_samples_leaf=2": {
+      "rows": 11732,
+      "accuracy": 0.8895,
+      "precision": 0.9036,
+      "recall": 0.8693,
+      "f1": 0.8861,
+      "confusion": {
+        "tn": 5393,
+        "fp": 538,
+        "fn": 758,
+        "tp": 5043
+      },
+      "roc_auc": 0.9538,
+      "pr_auc": 0.9579,
+      "brier": 0.0844
+    },
+    "Gradient Boosting | learning_rate=0.05 | max_leaf_nodes=31": {
+      "rows": 11732,
+      "accuracy": 0.8902,
+      "precision": 0.9043,
+      "recall": 0.87,
+      "f1": 0.8868,
+      "confusion": {
+        "tn": 5397,
+        "fp": 534,
+        "fn": 754,
+        "tp": 5047
+      },
+      "roc_auc": 0.9576,
+      "pr_auc": 0.9616,
+      "brier": 0.0791
+    }
+  },
+  "test": {
+    "rows": 11733,
+    "accuracy": 0.8912,
+    "precision": 0.9064,
+    "recall": 0.8653,
+    "f1": 0.8854,
+    "confusion": {
+      "tn": 5529,
+      "fp": 509,
+      "fn": 767,
+      "tp": 4928
+    },
+    "roc_auc": 0.9543,
+    "pr_auc": 0.959,
+    "brier": 0.0803
+  },
+  "test_by_source": {
+    "crux_top_sites (legitimate)": {
+      "rows": 2980,
+      "correct": 0.9725
+    },
+    "pdd_legitimate (legitimate)": {
+      "rows": 3058,
+      "correct": 0.8604
+    },
+    "pdd_phishing (scam)": {
+      "rows": 2774,
+      "correct": 0.8882
+    },
+    "phishing_database (scam)": {
+      "rows": 2921,
+      "correct": 0.8435
+    }
+  },
+  "leave_one_source_out": {
+    "pdd_phishing (scam)": {
+      "rows": 18699,
+      "correct": 0.5358
+    },
+    "phishing_database (scam)": {
+      "rows": 20000,
+      "correct": 0.6421
+    },
+    "crux_top_sites (legitimate)": {
+      "rows": 20000,
+      "correct": 0.27
+    },
+    "pdd_legitimate (legitimate)": {
+      "rows": 20000,
+      "correct": 0.0609
+    }
+  },
+  "feature_importance": {
+    "path_length": 0.095,
+    "path_depth": 0.0766,
+    "host_digits": 0.0263,
+    "path_digit_ratio": 0.0212,
+    "host_digit_ratio": 0.0195,
+    "suffix_length": 0.0146,
+    "path_words": 0.0138,
+    "risky_suffix": 0.0096,
+    "url_length": 0.0092,
+    "path_has_extension": 0.0092,
+    "domain_length": 0.0081,
+    "brand_in_host": 0.0059,
+    "query_length": 0.0058,
+    "subdomain_count": 0.0038,
+    "host_length": 0.0037,
+    "special_characters": 0.0033,
+    "longest_consonant_run": 0.0029,
+    "vowel_ratio": 0.0022,
+    "host_words": 0.0016,
+    "domain_entropy": 0.0014,
+    "host_hyphens": 0.0011,
+    "free_hosting": 0.0011,
+    "domain_hyphenated": 0.0008,
+    "percent_encodings": 0.0004,
+    "is_punycode": 0.0002,
+    "query_parameters": 0.0001,
+    "is_ip": 0.0001,
+    "has_port": 0.0,
+    "has_userinfo": 0.0,
+    "is_shortener": 0.0
+  }
+}
