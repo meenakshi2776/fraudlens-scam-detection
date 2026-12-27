@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}FraudLens: check a suspicious message or link{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/home.js"></script>{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>Not sure about a message? Check it before you reply.</h1>
+  <p class="lead">Detect suspicious messages. Understand the risks. Stay safer online.</p>
+</section>
+
+<div class="home-check">
+  <form id="home-form" class="checker" novalidate>
+    <label for="home-input">Paste a message or a web address</label>
+    <textarea id="home-input" rows="6" maxlength="5000" autocomplete="off" aria-describedby="home-hint home-error"></textarea>
+    <p id="home-hint" class="hint">Works with SMS, WhatsApp, email, job offers, bank alerts and payment requests. Links are never opened.</p>
+    <p id="home-error" class="error" role="alert" hidden></p>
+    <button type="submit" class="button">Check it</button>
+  </form>
+
+  <figure class="specimen">
+    <blockquote>
+      Dear customer, your account <mark>will be blocked</mark> today.
+      <mark>Update your PAN card</mark> <mark>immediately</mark> to avoid suspension.
+    </blockquote>
+    <figcaption>
+      <p>An invented example. FraudLens points out:</p>
+      <ul>
+        <li>a threat to block your account</li>
+        <li>pressure to update KYC details</li>
+        <li>urgency, so you act before checking</li>
+      </ul>
+    </figcaption>
+  </figure>
+</div>
+
+<section class="split">
+  <div>
+    <h2>What you get</h2>
+    <p>A risk category from Low to Critical, the exact phrases that raised concern, and what to do next. When the result is unreliable, FraudLens says so.</p>
+    <p><a href="/how-it-works">How the score is worked out</a></p>
+  </div>
+  <div>
+    <h2>If you have already paid or shared details</h2>
+    <p>Call your bank first, using the number on your card. In India, call 1930 or report it at the
+      <a href="https://cybercrime.gov.in/" rel="noopener">National Cyber Crime Reporting Portal</a>. FraudLens cannot file a complaint for you.</p>
+  </div>
+</section>
+{% endblock %}

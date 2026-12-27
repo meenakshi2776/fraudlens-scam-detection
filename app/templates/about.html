@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}About | FraudLens{% endblock %}
+{% block content %}
+<article class="prose">
+<h1>About FraudLens</h1>
+<p class="lead">FraudLens helps people pause and check a suspicious message or link before they click, reply or pay.</p>
+<p>Fake job offers, KYC warnings, UPI requests and parcel texts reach people every day, and many look convincing. FraudLens shows which parts of a message deserve suspicion and why, so you can judge the next one yourself.</p>
+
+<h2>Who made it</h2>
+<p>FraudLens is designed, built and maintained by {{ author }}. The code is on <a href="{{ repository }}">GitHub</a> under the MIT License.</p>
+
+<h2>What it does not do</h2>
+<ul>
+  <li>It does not confirm that a message or website is safe.</li>
+  <li>It does not open links, trace senders or recover money.</li>
+  <li>It does not report anything to the police or your bank.</li>
+</ul>
+
+<h2>Reporting fraud in India</h2>
+<p>Call 1930 or use the <a href="https://cybercrime.gov.in/" rel="noopener">National Cyber Crime Reporting Portal</a>. If money has moved, call your bank first.</p>
+
+<h2>Data and software credits</h2>
+<p>The models were trained on public research data:</p>
+<ul>
+  <li>Smishing dataset by Agarwal, Papasavva, Suarez-Tangil and Vasek (IMC 2025), CC BY 4.0</li>
+  <li>SMS Spam Collection by Almeida and Hidalgo, CC BY 4.0</li>
+  <li>Spam and marketing SMS by Scottlee Chua, CC BY 4.0</li>
+  <li>Dak message corpus by Saurabh and India Spam SMS by junioralive, MIT</li>
+  <li>ExAIS SMS corpus by Onashoga, Abayomi-Alli, Sodiya and Ojo</li>
+  <li>Phishing email collection compiled from SpamAssassin, CEAS 2008, Enron, Nazario and Nigerian Fraud</li>
+  <li>Phishing URL data by Sahingoz, Buber, Demir and Diri, and Phishing.Database (MIT)</li>
+  <li>Chrome UX Report top lists by Zakir Durumeric</li>
+</ul>
+<p>It is built with scikit-learn, FastAPI, pandas and tldextract, and set in Atkinson Hyperlegible by the Braille Institute.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}URL Checker | FraudLens{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/url.js"></script>{% endblock %}
+{% block content %}
+<h1>URL Checker</h1>
+<div class="tool">
+  <form id="check-form" class="checker" novalidate>
+    <label for="check-input">Web address</label>
+    <input id="check-input" type="text" inputmode="url" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="check-hint check-error">
+    <p id="check-hint" class="hint">Copy the link without opening it: press and hold on a phone, or right-click on a computer. FraudLens reads the address only and never visits it.</p>
+    <p id="check-error" class="error" role="alert" hidden></p>
+    {% set consent_text = "Keep the website name in my scan history. The rest of the address is never kept." %}
+    {% include "_consent.html" %}
+    <div class="buttons">
+      <button type="submit" class="button">Check address</button>
+      <button type="button" id="clear" class="button plain">Clear</button>
+    </div>
+  </form>
+  <aside class="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Try an example</h2>
+    <p class="hint">The first address is invented for demonstration.</p>
+    <ul>
+      {% for example in examples %}
+      <li><button type="button" class="link" data-example="{{ example.text }}">{{ example.title }}</button></li>
+      {% endfor %}
+      <li><button type="button" class="link" data-example="https://cybercrime.gov.in/">Government website</button></li>
+    </ul>
+  </aside>
+</div>
+{% include "_result.html" %}
+{% endblock %}

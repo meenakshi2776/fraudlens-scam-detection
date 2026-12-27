@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Privacy | FraudLens{% endblock %}
+{% block content %}
+<article class="prose">
+<h1>Privacy</h1>
+<p class="lead">Messages and links are checked in memory and discarded. By default, only the result is kept.</p>
+
+<h2>What is stored</h2>
+<div class="table-scroll">
+<table>
+  <caption>Data kept for scan history</caption>
+  <thead><tr><th scope="col">Data</th><th scope="col">When</th><th scope="col">How long</th></tr></thead>
+  <tbody>
+    <tr><td>Date, type, score, risk category, warning signs and advice</td><td>Every scan</td><td>{{ history_hours }} hours</td></tr>
+    <tr><td>Message excerpt, up to 120 characters, with digits, email addresses and link paths hidden</td><td>Only if you tick the box</td><td>{{ history_hours }} hours</td></tr>
+    <tr><td>Website name, without the rest of the address</td><td>Only if you tick the box</td><td>{{ history_hours }} hours</td></tr>
+    <tr><td>One random session cookie</td><td>After your first scan</td><td>Until you close the browser</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Expired scans are deleted the next time anyone uses the service. A restart of the server can remove them sooner.</p>
+
+<h2>Your controls</h2>
+<p>You can delete one scan or clear everything on the <a href="/history">Scan History</a> page. Deletion is immediate and permanent.</p>
+
+<h2>What is not collected</h2>
+<ul>
+  <li>There are no accounts, adverts, analytics or tracking cookies.</li>
+  <li>Nothing you check is used to train the models or sent to another company for analysis.</li>
+  <li>Links are not opened or looked up online.</li>
+  <li>The application does not log what you submit. The hosting provider may keep standard request logs, such as IP addresses and page paths.</li>
+</ul>
+
+<h2>Before you paste</h2>
+<p>Automatic masking can miss things. Remove names, full account numbers and live OTPs before you check a message.</p>
+</article>
+{% endblock %}

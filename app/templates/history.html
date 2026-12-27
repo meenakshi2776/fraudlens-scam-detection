@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Scan History | FraudLens{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/history.js"></script>{% endblock %}
+{% block content %}
+<h1>Scan History</h1>
+<p class="lead">Scans from this browser session. Each one is deleted after {{ history_hours }} hours, or sooner if you clear it.</p>
+
+<form id="filters" class="filters" role="search">
+  <div>
+    <label for="q">Search</label>
+    <input id="q" type="search" maxlength="200" placeholder="For example, urgency">
+  </div>
+  <div>
+    <label for="category">Risk</label>
+    <select id="category">
+      <option value="">Any</option>
+      <option>Low Risk</option><option>Medium Risk</option><option>High Risk</option><option>Critical Risk</option>
+    </select>
+  </div>
+  <div>
+    <label for="kind">Type</label>
+    <select id="kind">
+      <option value="">Any</option>
+      <option value="message">Message</option><option value="url">URL</option>
+    </select>
+  </div>
+  <button type="button" id="clear-all" class="button plain" hidden>Clear history</button>
+</form>
+<p id="status" class="hint" role="status">Loading your scans…</p>
+<p id="history-error" class="error" role="alert" hidden></p>
+<div id="scans"></div>
+
+<dialog id="confirm-clear" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Clear all scan history?</h2>
+  <p>Every scan from this session will be deleted. This cannot be undone.</p>
+  <form method="dialog" class="buttons">
+    <button value="clear" class="button danger">Clear history</button>
+    <button value="cancel" class="button plain">Keep it</button>
+  </form>
+</dialog>
+{% endblock %}

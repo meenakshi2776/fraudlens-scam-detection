@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Message Checker | FraudLens{% endblock %}
+{% block scripts %}<script type="module" src="/static/js/message.js"></script>{% endblock %}
+{% block content %}
+<h1>Message Checker</h1>
+<div class="tool">
+  <form id="check-form" class="checker" novalidate>
+    <label for="check-input">Message text</label>
+    <textarea id="check-input" rows="8" maxlength="{{ max_chars }}" autocomplete="off" aria-describedby="check-hint check-error"></textarea>
+    <p id="check-hint" class="hint">Include the whole message, with any links. <span id="count">0</span> of {{ "{:,}".format(max_chars) }} characters.</p>
+    <p id="check-error" class="error" role="alert" hidden></p>
+    {% set consent_text = "Keep a short excerpt in my scan history, with numbers and email addresses hidden. Without this, only the result is kept." %}
+    {% include "_consent.html" %}
+    <div class="buttons">
+      <button type="submit" class="button">Check message</button>
+      <button type="button" id="clear" class="button plain">Clear</button>
+    </div>
+  </form>
+  <aside class="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Try an example</h2>
+    <p class="hint">Written for demonstration. These are not real reports.</p>
+    <ul>
+      {% for example in examples %}
+      <li><button type="button" class="link" data-example="{{ example.text }}">{{ example.title }}</button></li>
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
+{% include "_result.html" %}
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}How It Works | FraudLens{% endblock %}
+{% block content %}
+{% set t = metrics.text.test %}{% set u = metrics.url.test %}
+<article class="prose">
+<h1>How It Works</h1>
+<p class="lead">Every result combines two separate checks: a trained model that judges wording, and written rules that look for specific warning signs.</p>
+
+<h2>What happens to a message</h2>
+<ol>
+  <li>Links, phone numbers, amounts and dates are replaced with neutral markers, so the model judges the wording around them.</li>
+  <li>A logistic regression model estimates how closely the wording matches known scams.</li>
+  <li>{{ rules|length }} rules look for requests and pressure, such as asking for an OTP or a fee. Advice like “never share your OTP” does not count as a request.</li>
+  <li>Any links are checked with the URL Checker. They are never opened.</li>
+</ol>
+
+<h2>What happens to a web address</h2>
+<ol>
+  <li>The address is split into its parts, so the real domain is clear.</li>
+  <li>A gradient boosting model scores 30 features of the text, such as length, digits and domain ending.</li>
+  <li>Rules look for imitated brand names, numeric IP addresses, hidden destinations and shortened links.</li>
+  <li>The host is compared with a copy of a public phishing list from {{ snapshot }}. Newer phishing sites will not be on it.</li>
+</ol>
+
+<h2>The risk score</h2>
+<p>The score runs from 0 to 100. The model supplies {{ (100 * risk.model_weight)|round|int }}% of it and the rules supply the rest, so the model cannot reach High or Critical without a rule that explains why.</p>
+<div class="table-scroll">
+<table>
+  <caption>Risk categories</caption>
+  <thead><tr><th scope="col">Category</th><th scope="col">Score</th></tr></thead>
+  <tbody>
+    <tr><td>Low Risk</td><td>0 to {{ risk.medium|int - 1 }}</td></tr>
+    <tr><td>Medium Risk</td><td>{{ risk.medium|int }} to {{ risk.high|int - 1 }}</td></tr>
+    <tr><td>High Risk</td><td>{{ risk.high|int }} to {{ risk.critical|int - 1 }}</td></tr>
+    <tr><td>Critical Risk</td><td>{{ risk.critical|int }} to 100</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The score is not the probability that something is a scam. It ranks how many warning signs were found and how strong they are.</p>
+
+<h2>How well the models do</h2>
+<p>These figures come from data kept out of training. Near-identical messages and addresses from the same domain were never split between training and testing.</p>
+<div class="table-scroll">
+<table>
+  <caption>Model results on the test sets</caption>
+  <thead><tr><th scope="col">Model</th><th scope="col">Rows</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">PR-AUC</th></tr></thead>
+  <tbody>
+    <tr><td>Messages</td><td>{{ "{:,}".format(t.rows) }}</td><td>{{ t.precision|percent }}</td><td>{{ t.recall|percent }}</td><td>{{ t.f1|percent }}</td><td>{{ t.pr_auc|percent }}</td></tr>
+    <tr><td>Web addresses</td><td>{{ "{:,}".format(u.rows) }}</td><td>{{ u.precision|percent }}</td><td>{{ u.recall|percent }}</td><td>{{ u.f1|percent }}</td><td>{{ u.pr_auc|percent }}</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Expect lower accuracy in daily use. Scams change, and the training data is mostly English.</p>
+
+<h2>Where it goes wrong</h2>
+<ul>
+  <li><strong>Genuine alerts rated Medium.</strong> Bank and delivery messages share vocabulary with scams. On {{ "{:,}".format(metrics.risk.external_bank_alerts.rows) }} bank alert formats kept out of training, {{ metrics.risk.external_bank_alerts["Medium Risk"]|percent }} were rated Medium and {{ (metrics.risk.external_bank_alerts["High Risk"] + metrics.risk.external_bank_alerts["Critical Risk"])|percent }} High or Critical.</li>
+  <li><strong>Scams rated Low.</strong> Short, friendly openers such as a “wrong number” text often carry no warning signs until later.</li>
+  <li><strong>Other languages.</strong> Hindi, Tamil, Telugu and other languages are mostly outside what the model has learned. You will see an uncertainty warning.</li>
+</ul>
+<p>The <a href="{{ repository }}">source code and documentation</a> include the full evaluation, dataset sources and licences.</p>
+</article>
+{% endblock %}
