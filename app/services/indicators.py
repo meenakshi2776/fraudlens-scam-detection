@@ -108,7 +108,7 @@ RULES = [
         r"\b(?:urgent(?:ly)?|immediate(?:ly)?|asap|act\s+(?:now|fast)|right\s+away|hurry|turant|"
         r"final\s+(?:notice|warning|reminder)|last\s+(?:chance|warning)|expires?\s+(?:today|tonight|soon))\b",
         r"\bwithin\s+(?:the\s+next\s+)?\d+\s*(?:hours?|hrs?|minutes?|mins?)\b",
-        r"\b(?:today|tonight)\s+(?:itself|only|at\s+\d)",
+        r"\b(?:today|tonight)\s+(?:itself|only|at\s+\d[\d.:]*(?:\s?[ap]m)?)",
     ),
     _rule(
         "prize",

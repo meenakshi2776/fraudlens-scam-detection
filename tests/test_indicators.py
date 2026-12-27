@@ -69,6 +69,11 @@ def test_fragments_are_exact_quotes():
         assert all(fragment in text for fragment in indicator.fragments)
 
 
+def test_whole_time_is_quoted():
+    (urgency,) = find_indicators("The office opens tonight at 9.30 pm")
+    assert urgency.fragments == ("tonight at 9.30 pm",)
+
+
 def test_organisation_alone_is_not_impersonation():
     assert "impersonation" not in ids("I met the SBI branch manager yesterday")
     assert "impersonation" in ids("SBI: your account will be blocked")

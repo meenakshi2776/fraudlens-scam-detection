@@ -2,7 +2,9 @@
 
 **Detect suspicious messages. Understand the risks. Stay safer online.**
 
-Live application: LIVE_URL
+Live application: https://fraudlens-bxsd.onrender.com
+
+The free host sleeps when idle, so the first visit can take up to a minute.
 
 ![FraudLens home page](screenshots/home.png)
 

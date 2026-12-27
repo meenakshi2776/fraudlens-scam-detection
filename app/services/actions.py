@@ -20,6 +20,7 @@ BY_INDICATOR = {
     "password_request": "Do not send passwords. If you already did, change them from the official site.",
     "bank_details_request": "Do not send account, card, PAN or Aadhaar details in reply.",
     "kyc_update": "Check your KYC status in your bank's own app or at a branch, not through this message.",
+    "threat": "Do not call numbers given in the message. Look up the organisation's number yourself.",
     "advance_fee": "Do not pay any fee to receive a job, parcel, loan or prize.",
     "payment_instruction": "Do not transfer money to an account you have not verified yourself.",
     "job_offer": "Confirm the job through contact details on the company's official careers page.",

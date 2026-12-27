@@ -1,6 +1,6 @@
 # Deployment
 
-The app runs on [Render](https://render.com) as a single Python web service. The settings are in [`render.yaml`](../render.yaml).
+The app runs at https://fraudlens-bxsd.onrender.com, hosted on [Render](https://render.com) as a single Python web service. The settings are in [`render.yaml`](../render.yaml).
 
 | Setting | Value |
 | --- | --- |
