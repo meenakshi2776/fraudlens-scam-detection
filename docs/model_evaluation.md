@@ -62,7 +62,7 @@ This is why the score does not rely on the model alone. The rules do not depend 
 
 | Low | Medium | High | Critical |
 | ---: | ---: | ---: | ---: |
-| 78.2% | 20.2% | 1.2% | 0.4% |
+| 79.2% | 18.9% | 1.5% | 0.4% |
 
 An early version trained without modern service messages rated about 94% of these as scams at a probability of 0.5. The results led to the added sources and weights, so this set guided development and is not a blind test.
 
@@ -70,14 +70,15 @@ An early version trained without modern service messages rated about 94% of thes
 
 | Group | Low | Medium | High | Critical |
 | --- | ---: | ---: | ---: | ---: |
-| IMC 2025 smishing | 17.9% | 58.1% | 15.4% | 8.5% |
-| Nazario phishing email | 8.7% | 37.4% | 24.2% | 29.7% |
-| Nigerian Fraud email | 4.0% | 21.4% | 14.8% | 59.8% |
-| UCI SMS spam | 36.9% | 51.2% | 10.7% | 1.2% |
-| UCI SMS legitimate | 99.4% | 0.6% | 0.0% | 0.0% |
-| ExAIS SMS legitimate | 96.5% | 2.8% | 0.5% | 0.3% |
+| IMC 2025 smishing | 13.3% | 59.9% | 17.6% | 9.2% |
+| Nazario phishing email | 5.9% | 38.8% | 24.2% | 31.1% |
+| Nigerian Fraud email | 1.8% | 23.4% | 15.1% | 59.8% |
+| UCI SMS spam | 23.8% | 63.1% | 10.7% | 2.4% |
+| UCI SMS legitimate | 98.3% | 1.7% | 0.0% | 0.0% |
+| ExAIS SMS legitimate | 95.0% | 4.3% | 0.5% | 0.2% |
 
-About one in six smishing messages is rated Low. Links in this corpus are anonymised, so the link checks that help in the app could not contribute here.
+About 13% of smishing messages are rated Low. Version 1.0 rated 18% Low. The change came from new rules, a fix to negation handling and a Medium cut-off of 40 instead of 45, chosen on the validation split. The cost is a few more legitimate messages rated Medium. Reading a sample of the validation misses also showed genuine bank alerts and delivery codes that people had reported by mistake, so part of the remainder is label noise.
+ Links in this corpus are anonymised, so the link checks that help in the app could not contribute here.
 
 ## False positives
 

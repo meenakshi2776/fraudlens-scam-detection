@@ -52,13 +52,20 @@ rule score = 1 - product of (1 - weight) over the indicators that fired
 - With no indicators the score cannot pass 55. High starts at 56, so the model cannot reach High on its own.
 - The score is a ranking of evidence, not a probability of fraud.
 
+Messages have two adjustments:
+
+| Case | Effect |
+| --- | --- |
+| Bank, delivery, recharge or OTP notice with no indicators, prompts to act or unofficial links | score multiplied by 0.7, with a note that such notices can be copied |
+| Most letters are outside the Latin alphabet | the English model is ignored and the score is 100 * rule score |
+
 URLs have three adjustments:
 
 | Case | Effect |
 | --- | --- |
 | Official domain of a listed brand | score capped at 10 |
 | Host in the CrUX top 100,000 | score halved |
-| Host on the Phishing.Database snapshot | score raised to at least 95 |
+| Host on the Phishing.Database list | score raised to at least 95 |
 
 ### Thresholds
 
@@ -66,11 +73,15 @@ The cut-offs were chosen on the validation split. Shares at or above each score:
 
 | Score | Scam messages | Legitimate messages | Phishing URLs | Legitimate URLs |
 | ---: | ---: | ---: | ---: | ---: |
-| 45 (Medium) | 84.3% | 0.9% | 73.5% | 3.0% |
-| 56 (High) | 37.5% | 0.2% | 35.2% | 0.7% |
-| 75 (Critical) | 21.8% | 0.02% | 14.0% | 0.1% |
+| 40 (Medium) | 87.5% | 1.5% | 79.5% | 4.5% |
+| 56 (High) | 39.3% | 0.2% | 35.2% | 0.7% |
+| 75 (Critical) | 22.2% | 0.02% | 14.0% | 0.1% |
 
 The URL figures leave out the phishing and popularity lists, because the test addresses come from the same sources. Change the values with the environment variables in `.env.example`, then rerun `python -m ml.training.validate_risk`.
+
+### Indian languages
+
+[`app/services/regional_rules.py`](../app/services/regional_rules.py) adds Hindi, Hinglish, Telugu and Tamil phrases to the message rules. No labelled test set was available for these languages, so their accuracy has not been measured, and fluent speakers have not reviewed them.
 
 ### Uncertainty
 

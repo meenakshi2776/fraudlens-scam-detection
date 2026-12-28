@@ -56,4 +56,4 @@ sequenceDiagram
 - **Streamlit as a second interface.** It calls `app.services.engine` directly, so both versions give the same result. It has no database: history lives in the session.
 - **SQLite.** History is short-lived and belongs to one session. The free host has no persistent disk, which suits data that expires in a day.
 - **Models in Git.** The two models and two host lists total about 5 MB, so deployment needs no download step.
-- **No outbound requests.** The analysers never contact submitted addresses. A test blocks the network and checks this.
+- **One outbound request.** A background thread downloads the public phishing list once a day and falls back to the bundled snapshot. The analysers never contact submitted addresses. A test blocks the network and checks this.

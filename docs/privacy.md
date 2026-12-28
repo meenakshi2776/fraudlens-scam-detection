@@ -21,7 +21,7 @@ A random token in an `HttpOnly`, `SameSite=Strict` session cookie links a browse
 ## Handling untrusted input
 
 - Messages are limited to 5,000 characters, URLs to 2,048, and request bodies to 200 KB.
-- Submitted links are parsed as text and never fetched.
+- Submitted links are parsed as text and never fetched. The only outbound request is a daily download of the public phishing list, which carries no user data.
 - The browser inserts results as text nodes, never as HTML.
 - A content security policy blocks inline scripts and third-party resources.
 - Database queries are parameterised.

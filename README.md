@@ -87,7 +87,7 @@ Logistic regression, naive Bayes and a linear SVM were compared for messages. Lo
 | Messages, logistic regression | 93.5% | 94.2% | 93.8% | 0.980 |
 | URLs, gradient boosting | 90.6% | 86.5% | 88.5% | 0.959 |
 
-These figures overstate everyday accuracy. With the main smishing corpus left out of training, the model catches only 39% of it. On 1,093 genuine bank alert formats, 20% are rated Medium and 1.6% High or Critical. [docs/model_evaluation.md](docs/model_evaluation.md) covers this in full.
+These figures overstate everyday accuracy. With the main smishing corpus left out of training, the model catches only 39% of it. On 1,093 genuine bank alert formats, 19% are rated Medium and 1.8% High or Critical. [docs/model_evaluation.md](docs/model_evaluation.md) covers this in full.
 
 ## Project structure
 
@@ -127,7 +127,7 @@ Open http://127.0.0.1:8000.
 
 ### Environment variables
 
-All are optional. [.env.example](.env.example) lists them with their defaults: `DATABASE_PATH`, `HISTORY_HOURS`, `SECURE_COOKIES`, `RISK_MODEL_WEIGHT` and three `RISK_THRESHOLD_*` values.
+All are optional. [.env.example](.env.example) lists them with their defaults: `DATABASE_PATH`, `HISTORY_HOURS`, `SECURE_COOKIES`, `PHISHING_LIST_REFRESH_HOURS`, `RISK_MODEL_WEIGHT` and three `RISK_THRESHOLD_*` values.
 
 ### Tests
 
@@ -165,19 +165,18 @@ See [docs/privacy.md](docs/privacy.md).
 
 ## Limitations
 
-- Works best in English. Other languages show an uncertainty warning.
-- Some scams are rated Low, especially short or friendly openers.
-- Some genuine bank and delivery messages are rated Medium.
-- The phishing list is a snapshot from 26 December 2026.
+- The model reads English only. Hindi, Hinglish, Telugu and Tamil are covered by written rules for common scam phrases, with an uncertainty warning.
+- About 13% of smishing messages in the test set are rated Low, especially short or friendly openers.
+- About 19% of genuine bank alert formats are rated Medium.
+- The phishing list is refreshed daily while the app runs, but brand-new sites may not be listed yet.
 - The page behind a link is not inspected, so a hacked legitimate site can look fine.
 
 > FraudLens provides automated risk indicators and educational safety guidance. It cannot guarantee that a message or website is safe or fraudulent. Always verify important communications through official channels.
 
 ## Future improvements
 
-- Hindi, Telugu and Tamil training data.
+- Hindi, Telugu and Tamil training data, and a review of those rules by fluent speakers.
 - A larger set of real service messages, collected with consent.
-- Scheduled refresh of the phishing list.
 
 ## Author
 
