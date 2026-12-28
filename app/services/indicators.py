@@ -237,6 +237,14 @@ RULES = [
         r"(?:tap|click)\s+(?:here|below|the\s+link|on))\b",
     ),
     _rule(
+        "instant_loan",
+        "Offers a loan with no checks",
+        "Real lenders check your documents and credit history. Fake loan apps skip this to "
+        "collect fees or personal data.",
+        0.45,
+        r"\bloan\b[^.!?\n]{0,40}\b(?:without|no)\s+(?:documents?|cibil|credit\s+check)\b",
+    ),
+    _rule(
         "inheritance",
         "Offers a share of a large fund or inheritance",
         "A stranger offering a share of a fortune is the classic advance-fee fraud.",

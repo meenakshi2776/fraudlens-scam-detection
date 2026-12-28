@@ -171,3 +171,8 @@ def test_words_ending_in_nt_are_not_negations(text):
 )
 def test_contractions_are_negations(text):
     assert "otp_request" not in ids(text)
+
+
+def test_instant_loan_offer():
+    assert "instant_loan" in ids("Loan approved without documents")
+    assert "instant_loan" not in ids("Your loan EMI of Rs 4,500 is due on 5 January.")

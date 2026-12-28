@@ -27,6 +27,7 @@ BY_INDICATOR = {
     "investment_promise": "Check the adviser on the SEBI website before you invest anything.",
     "remote_access": "Do not install the app. If you already did, disconnect from the internet, "
     "uninstall it and contact your bank.",
+    "instant_loan": "Do not pay a fee or install a loan app from this message. Check the lender on the RBI website.",
     "payroll_change": "Do not change payment details until you confirm it in person or on a known number.",
     "delivery_problem": "Check the parcel in the shop's or courier's official app.",
     "new_number": "Call the person on the number you already have before you reply.",
