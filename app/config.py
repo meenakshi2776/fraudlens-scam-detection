@@ -20,7 +20,7 @@ class RiskSettings:
     """Weights and cut-offs for the 0-100 risk score, documented in docs/ml_pipeline.md."""
 
     model_weight: float = field(default_factory=lambda: _number("RISK_MODEL_WEIGHT", 0.55))
-    medium: float = field(default_factory=lambda: _number("RISK_THRESHOLD_MEDIUM", 45))
+    medium: float = field(default_factory=lambda: _number("RISK_THRESHOLD_MEDIUM", 40))
     high: float = field(default_factory=lambda: _number("RISK_THRESHOLD_HIGH", 56))
     critical: float = field(default_factory=lambda: _number("RISK_THRESHOLD_CRITICAL", 75))
 
@@ -39,6 +39,9 @@ class Settings:
     history_hours: float = field(default_factory=lambda: _number("HISTORY_HOURS", 24))
     secure_cookies: bool = field(
         default_factory=lambda: os.environ.get("SECURE_COOKIES", "false").lower() == "true"
+    )
+    list_refresh_hours: float = field(
+        default_factory=lambda: _number("PHISHING_LIST_REFRESH_HOURS", 24)
     )
     risk: RiskSettings = field(default_factory=RiskSettings)
 

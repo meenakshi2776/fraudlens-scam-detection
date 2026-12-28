@@ -5,7 +5,7 @@ from app.services.actions import url_actions
 from app.services.results import Analysis, Indicator
 from app.services.risk import CRITICAL, HIGH, LOW, MEDIUM, categorise, combine_rules, risk_score
 from ml.inference import URLModel
-from ml.reputation import KNOWN_PHISHING_FILE, POPULAR_FILE, SNAPSHOT_DATE, HostList
+from ml.reputation import KNOWN_PHISHING_FILE, POPULAR_FILE, HostList
 from ml.url.brands import SHORTENERS, find_brand, is_official
 from ml.url.features import RISKY_SUFFIXES, WORD_RE
 from ml.url.parse import ParsedURL, parse_url
@@ -133,20 +133,20 @@ class URLAnalyser:
         self._model = model
         self._risk = risk
         # Validation turns the lists off: the test URLs come from the same sources.
-        self._known_phishing = HostList(KNOWN_PHISHING_FILE) if use_lists else ()
-        self._popular = HostList(POPULAR_FILE) if use_lists else ()
+        self.known_phishing = HostList(KNOWN_PHISHING_FILE) if use_lists else ()
+        self.popular = HostList(POPULAR_FILE) if use_lists else ()
 
     def analyse(self, raw: str) -> Analysis:
         url = parse_url(raw)
         official = is_official(url.registered_domain, url.host)
-        listed = url.host in self._known_phishing
+        listed = url.host in self.known_phishing
         indicators = [] if official else url_indicators(url)
         probability = self._model.predict(url)
         rule_score = combine_rules(i.weight for i in indicators)
         score = risk_score(probability, rule_score, self._risk)
 
         notes = []
-        popular = url.host in self._popular
+        popular = url.host in self.popular
         if official:
             score = min(score, OFFICIAL_MAX_SCORE)
             notes.append(
@@ -166,7 +166,7 @@ class URLAnalyser:
                 Indicator(
                     "known_phishing",
                     "On a public phishing list",
-                    f"This host was listed as active phishing by Phishing.Database on {SNAPSHOT_DATE}.",
+                    f"This host was listed as active phishing by Phishing.Database on {self.known_phishing.as_of}.",
                     0.95,
                     (url.host,),
                 ),

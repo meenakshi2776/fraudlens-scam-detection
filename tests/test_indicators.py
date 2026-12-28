@@ -1,7 +1,12 @@
 import pytest
 
 from app.services.actions import message_actions, url_actions
-from app.services.indicators import RULES, contains_one_time_code, find_indicators
+from app.services.indicators import (
+    RULES,
+    contains_one_time_code,
+    find_indicators,
+    is_routine_notice,
+)
 from app.services.risk import CRITICAL, HIGH, LOW, MEDIUM
 
 
@@ -100,3 +105,69 @@ def test_actions_follow_indicators_and_category():
 def test_url_actions_point_to_the_real_site():
     assert any("sbi.co.in" in a for a in url_actions(HIGH, "sbi.co.in"))
     assert "does not prove" in url_actions(LOW, None)[0]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Mum I dropped my phone, save this number for now", "new_number"),
+        ("Your parcel is on hold", "delivery_problem"),
+        ("Please update my direct deposit details", "payroll_change"),
+        ("Your refund of Rs 900 is ready, tap here", "money_bait"),
+        ("A new reward awaits", "prize"),
+        ("कृपया अपना ओटीपी बताएं", "otp_request"),
+        ("आपका खाता ब्लॉक कर दिया जाएगा", "threat"),
+        ("మీ కేవైసీ అప్‌డేట్ చేయండి", "kyc_update"),
+        ("మీరు లాటరీ గెలుచుకున్నారు", "prize"),
+        ("உங்கள் கணக்கு முடக்கப்படும்", "threat"),
+        ("உடனடியாக பணம் அனுப்புங்கள்", "payment_instruction"),
+        ("Apna OTP batao", "otp_request"),
+    ],
+)
+def test_added_and_regional_phrases(text, expected):
+    assert expected in ids(text)
+
+
+@pytest.mark.parametrize(
+    "text", ["अपना ओटीपी किसी को न बताएं", "अपना ओटीपी किसी को मत बताओ", "OTP mat batao"]
+)
+def test_regional_safety_advice_is_not_a_request(text):
+    assert "otp_request" not in ids(text)
+
+
+def test_joiners_in_indian_scripts_are_not_disguise():
+    assert "disguised_text" not in ids("దయచేసి అప్‌డేట్ చూడండి 👨‍👩‍👧")
+    assert "disguised_text" in ids("your ac\u200dcount")
+
+
+@pytest.mark.parametrize(
+    ("text", "routine"),
+    [
+        ("Rs 500 debited from A/c XX12 to RAVI. Not you? Call 18001234567", True),
+        ("Your order has been shipped", True),
+        ("Rs 500 credited. Call 98765 43210 to confirm", False),
+        ("Rs 500 credited to your account, click to claim", False),
+        ("See you at lunch", False),
+    ],
+)
+def test_routine_notice(text, routine):
+    assert is_routine_notice(text) is routine
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Urgent, share your OTP",
+        "To keep your account, send me the verification code",
+        "Aapka khata band ho jayega, turant OTP batao",
+    ],
+)
+def test_words_ending_in_nt_are_not_negations(text):
+    assert "otp_request" in ids(text)
+
+
+@pytest.mark.parametrize(
+    "text", ["Don’t share your OTP", "You cannot share your OTP", "dont share otp"]
+)
+def test_contractions_are_negations(text):
+    assert "otp_request" not in ids(text)

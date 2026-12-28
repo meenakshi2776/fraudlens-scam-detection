@@ -9,10 +9,11 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
-from app.config import MAX_MESSAGE_CHARS, ROOT
+from app.config import MAX_MESSAGE_CHARS, ROOT, Settings
 from app.examples import EXAMPLES
 from app.services.engine import Engine
 from app.services.history import MAX_ROWS, make_excerpt
+from app.services.list_refresh import start_refresher
 from app.services.message_analysis import InvalidMessage
 from app.services.results import Analysis
 from app.services.risk import CATEGORIES
@@ -31,7 +32,11 @@ MARK = '<mark style="background:#ffe07a;color:#16252b;padding:0 .15em;border-rad
 
 @st.cache_resource(show_spinner="Loading the models…")
 def load_engine() -> Engine:
-    return Engine()
+    engine = Engine()
+    hours = Settings().list_refresh_hours
+    if hours > 0:
+        start_refresher(engine.urls.known_phishing, engine.urls.popular, hours)
+    return engine
 
 
 def footer() -> None:

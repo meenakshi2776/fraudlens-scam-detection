@@ -1,7 +1,7 @@
 {
   "settings": {
     "model_weight": 0.55,
-    "medium": 45,
+    "medium": 40,
     "high": 56,
     "critical": 75
   },
@@ -9,91 +9,91 @@
     "validation_thresholds": [
       {
         "threshold": 20,
-        "scams_at_or_above": 0.9644,
-        "legitimate_at_or_above": 0.074,
-        "precision": 0.8661
+        "scams_at_or_above": 0.9628,
+        "legitimate_at_or_above": 0.0748,
+        "precision": 0.8647
       },
       {
         "threshold": 25,
-        "scams_at_or_above": 0.945,
-        "legitimate_at_or_above": 0.0515,
-        "precision": 0.901
+        "scams_at_or_above": 0.9435,
+        "legitimate_at_or_above": 0.0511,
+        "precision": 0.9016
       },
       {
         "threshold": 30,
-        "scams_at_or_above": 0.928,
-        "legitimate_at_or_above": 0.0336,
-        "precision": 0.9319
+        "scams_at_or_above": 0.9249,
+        "legitimate_at_or_above": 0.034,
+        "precision": 0.931
       },
       {
         "threshold": 35,
-        "scams_at_or_above": 0.907,
-        "legitimate_at_or_above": 0.0217,
-        "precision": 0.954
+        "scams_at_or_above": 0.9012,
+        "legitimate_at_or_above": 0.0219,
+        "precision": 0.9533
       },
       {
         "threshold": 40,
-        "scams_at_or_above": 0.8838,
-        "legitimate_at_or_above": 0.0152,
-        "precision": 0.9665
+        "scams_at_or_above": 0.8745,
+        "legitimate_at_or_above": 0.0146,
+        "precision": 0.9674
       },
       {
         "threshold": 45,
-        "scams_at_or_above": 0.8428,
+        "scams_at_or_above": 0.835,
         "legitimate_at_or_above": 0.0088,
-        "precision": 0.9793
+        "precision": 0.9791
       },
       {
         "threshold": 50,
-        "scams_at_or_above": 0.7754,
-        "legitimate_at_or_above": 0.005,
-        "precision": 0.9872
+        "scams_at_or_above": 0.7711,
+        "legitimate_at_or_above": 0.0052,
+        "precision": 0.9866
       },
       {
         "threshold": 56,
-        "scams_at_or_above": 0.3749,
+        "scams_at_or_above": 0.3927,
         "legitimate_at_or_above": 0.0023,
-        "precision": 0.9878
+        "precision": 0.9883
       },
       {
         "threshold": 60,
-        "scams_at_or_above": 0.3699,
+        "scams_at_or_above": 0.3881,
         "legitimate_at_or_above": 0.0017,
-        "precision": 0.9907
+        "precision": 0.9911
       },
       {
         "threshold": 65,
-        "scams_at_or_above": 0.3141,
+        "scams_at_or_above": 0.3308,
         "legitimate_at_or_above": 0.0012,
-        "precision": 0.9927
+        "precision": 0.993
       },
       {
         "threshold": 70,
-        "scams_at_or_above": 0.287,
+        "scams_at_or_above": 0.2959,
         "legitimate_at_or_above": 0.0006,
-        "precision": 0.996
+        "precision": 0.9961
       },
       {
         "threshold": 75,
-        "scams_at_or_above": 0.2184,
+        "scams_at_or_above": 0.2223,
         "legitimate_at_or_above": 0.0002,
-        "precision": 0.9982
+        "precision": 0.9983
       },
       {
         "threshold": 80,
-        "scams_at_or_above": 0.1514,
+        "scams_at_or_above": 0.1549,
         "legitimate_at_or_above": 0.0002,
-        "precision": 0.9974
+        "precision": 0.9975
       },
       {
         "threshold": 85,
-        "scams_at_or_above": 0.0868,
+        "scams_at_or_above": 0.0937,
         "legitimate_at_or_above": 0.0,
         "precision": 1.0
       },
       {
         "threshold": 90,
-        "scams_at_or_above": 0.0155,
+        "scams_at_or_above": 0.017,
         "legitimate_at_or_above": 0.0,
         "precision": 1.0
       }
@@ -101,64 +101,64 @@
     "test_categories": {
       "dak_sms (legitimate)": {
         "rows": 93,
-        "Low Risk": 0.9032,
-        "Medium Risk": 0.0968,
+        "Low Risk": 0.8925,
+        "Medium Risk": 0.1075,
         "High Risk": 0.0,
         "Critical Risk": 0.0
       },
       "email_ceas08 (legitimate)": {
         "rows": 2395,
-        "Low Risk": 0.9871,
-        "Medium Risk": 0.0063,
-        "High Risk": 0.0029,
+        "Low Risk": 0.982,
+        "Medium Risk": 0.0109,
+        "High Risk": 0.0033,
         "Critical Risk": 0.0038
       },
       "email_enron (legitimate)": {
         "rows": 677,
-        "Low Risk": 0.997,
-        "Medium Risk": 0.003,
+        "Low Risk": 0.9926,
+        "Medium Risk": 0.0074,
         "High Risk": 0.0,
         "Critical Risk": 0.0
       },
       "email_nazario (scam)": {
         "rows": 219,
-        "Low Risk": 0.0868,
-        "Medium Risk": 0.3744,
+        "Low Risk": 0.0594,
+        "Medium Risk": 0.3881,
         "High Risk": 0.242,
-        "Critical Risk": 0.2968
+        "Critical Risk": 0.3105
       },
       "email_nigerian_fraud (scam)": {
         "rows": 445,
-        "Low Risk": 0.0404,
-        "Medium Risk": 0.2135,
-        "High Risk": 0.1483,
+        "Low Risk": 0.018,
+        "Medium Risk": 0.2337,
+        "High Risk": 0.1506,
         "Critical Risk": 0.5978
       },
       "email_spamassassin (legitimate)": {
         "rows": 620,
-        "Low Risk": 0.9968,
-        "Medium Risk": 0.0016,
+        "Low Risk": 0.9935,
+        "Medium Risk": 0.0048,
         "High Risk": 0.0016,
         "Critical Risk": 0.0
       },
       "exais_sms (legitimate)": {
         "rows": 398,
-        "Low Risk": 0.9648,
-        "Medium Risk": 0.0276,
+        "Low Risk": 0.9497,
+        "Medium Risk": 0.0427,
         "High Risk": 0.005,
         "Critical Risk": 0.0025
       },
       "imc25_smishing (scam)": {
         "rows": 1734,
-        "Low Risk": 0.1794,
-        "Medium Risk": 0.5813,
-        "High Risk": 0.154,
-        "Critical Risk": 0.0854
+        "Low Risk": 0.1332,
+        "Medium Risk": 0.5992,
+        "High Risk": 0.1759,
+        "Critical Risk": 0.0917
       },
       "india_sms (legitimate)": {
         "rows": 170,
-        "Low Risk": 0.9941,
-        "Medium Risk": 0.0059,
+        "Low Risk": 0.9882,
+        "Medium Risk": 0.0118,
         "High Risk": 0.0,
         "Critical Risk": 0.0
       },
@@ -171,24 +171,24 @@
       },
       "philippines_sms (scam)": {
         "rows": 71,
-        "Low Risk": 0.2817,
-        "Medium Risk": 0.5493,
-        "High Risk": 0.0704,
+        "Low Risk": 0.1549,
+        "Medium Risk": 0.6479,
+        "High Risk": 0.0986,
         "Critical Risk": 0.0986
       },
       "uci_sms (legitimate)": {
         "rows": 654,
-        "Low Risk": 0.9939,
-        "Medium Risk": 0.0061,
+        "Low Risk": 0.9832,
+        "Medium Risk": 0.0168,
         "High Risk": 0.0,
         "Critical Risk": 0.0
       },
       "uci_sms (scam)": {
         "rows": 84,
-        "Low Risk": 0.369,
-        "Medium Risk": 0.5119,
+        "Low Risk": 0.2381,
+        "Medium Risk": 0.631,
         "High Risk": 0.1071,
-        "Critical Risk": 0.0119
+        "Critical Risk": 0.0238
       }
     }
   },
@@ -288,29 +288,29 @@
     "test_categories": {
       "crux_top_sites (legitimate)": {
         "rows": 2980,
-        "Low Risk": 0.9839,
-        "Medium Risk": 0.0097,
+        "Low Risk": 0.9782,
+        "Medium Risk": 0.0154,
         "High Risk": 0.0054,
         "Critical Risk": 0.001
       },
       "pdd_legitimate (legitimate)": {
         "rows": 3058,
-        "Low Risk": 0.9663,
-        "Medium Risk": 0.0278,
+        "Low Risk": 0.9408,
+        "Medium Risk": 0.0533,
         "High Risk": 0.0056,
         "Critical Risk": 0.0003
       },
       "pdd_phishing (scam)": {
         "rows": 2774,
-        "Low Risk": 0.2992,
-        "Medium Risk": 0.5458,
+        "Low Risk": 0.2228,
+        "Medium Risk": 0.6222,
         "High Risk": 0.1298,
         "Critical Risk": 0.0252
       },
       "phishing_database (scam)": {
         "rows": 2921,
-        "Low Risk": 0.2379,
-        "Medium Risk": 0.2612,
+        "Low Risk": 0.1982,
+        "Medium Risk": 0.3009,
         "High Risk": 0.2386,
         "Critical Risk": 0.2622
       }
@@ -318,9 +318,9 @@
   },
   "external_bank_alerts": {
     "rows": 1093,
-    "Low Risk": 0.7823,
-    "Medium Risk": 0.2022,
-    "High Risk": 0.0119,
+    "Low Risk": 0.7923,
+    "Medium Risk": 0.1894,
+    "High Risk": 0.0146,
     "Critical Risk": 0.0037
   }
 }

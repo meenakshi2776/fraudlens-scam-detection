@@ -18,6 +18,7 @@ from app.database import Database
 from app.routes import api, pages
 from app.services.engine import Engine
 from app.services.history import History
+from app.services.list_refresh import start_refresher
 
 logger = logging.getLogger("fraudlens")
 MAX_BODY_BYTES = 200_000
@@ -41,12 +42,20 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         app.state.engine = engine or Engine(settings.risk)
         app.state.history = History(Database(settings.database_path), settings.history_hours)
         app.state.history.purge_expired()
+        stop_refresh = None
+        if settings.list_refresh_hours > 0:
+            urls = app.state.engine.urls
+            stop_refresh = start_refresher(
+                urls.known_phishing, urls.popular, settings.list_refresh_hours
+            )
         yield
+        if stop_refresh:
+            stop_refresh.set()
 
     app = FastAPI(
         title="FraudLens",
         description="Everyday scam and fraud detection assistant by Meenakshi Singanamala.",
-        version="1.0.0",
+        version="1.1.0",
         lifespan=lifespan,
         docs_url=None,
         redoc_url=None,

@@ -10,7 +10,7 @@
 <ol>
   <li>Links, phone numbers, amounts and dates are replaced with neutral markers, so the model judges the wording around them.</li>
   <li>A logistic regression model estimates how closely the wording matches known scams.</li>
-  <li>{{ rules|length }} rules look for requests and pressure, such as asking for an OTP or a fee. Advice like “never share your OTP” does not count as a request.</li>
+  <li>{{ rules|length }} rules look for requests and pressure, such as asking for an OTP or a fee. They also cover common Hindi, Hinglish, Telugu and Tamil phrases. Advice like “never share your OTP” does not count as a request.</li>
   <li>Any links are checked with the URL Checker. They are never opened.</li>
 </ol>
 
@@ -19,7 +19,7 @@
   <li>The address is split into its parts, so the real domain is clear.</li>
   <li>A gradient boosting model scores 30 features of the text, such as length, digits and domain ending.</li>
   <li>Rules look for imitated brand names, numeric IP addresses, hidden destinations and shortened links.</li>
-  <li>The host is compared with a copy of a public phishing list from {{ snapshot }}. Newer phishing sites will not be on it.</li>
+  <li>The host is compared with a public phishing list, last checked on {{ snapshot }}. Brand-new phishing sites may not be on it yet.</li>
 </ol>
 
 <h2>The risk score</h2>
@@ -56,7 +56,7 @@
 <ul>
   <li><strong>Genuine alerts rated Medium.</strong> Bank and delivery messages share vocabulary with scams. On {{ "{:,}".format(metrics.risk.external_bank_alerts.rows) }} bank alert formats kept out of training, {{ metrics.risk.external_bank_alerts["Medium Risk"]|percent }} were rated Medium and {{ (metrics.risk.external_bank_alerts["High Risk"] + metrics.risk.external_bank_alerts["Critical Risk"])|percent }} High or Critical.</li>
   <li><strong>Scams rated Low.</strong> Short, friendly openers such as a “wrong number” text often carry no warning signs until later.</li>
-  <li><strong>Other languages.</strong> Hindi, Tamil, Telugu and other languages are mostly outside what the model has learned. You will see an uncertainty warning.</li>
+  <li><strong>Other languages.</strong> The model reads English. For Hindi, Telugu and Tamil only the written rules apply, and they cover common phrases. You will see an uncertainty warning.</li>
 </ul>
 <p>The <a href="{{ repository }}">source code and documentation</a> include the full evaluation, dataset sources and licences.</p>
 </article>

@@ -27,6 +27,8 @@ BY_INDICATOR = {
     "investment_promise": "Check the adviser on the SEBI website before you invest anything.",
     "remote_access": "Do not install the app. If you already did, disconnect from the internet, "
     "uninstall it and contact your bank.",
+    "payroll_change": "Do not change payment details until you confirm it in person or on a known number.",
+    "delivery_problem": "Check the parcel in the shop's or courier's official app.",
     "new_number": "Call the person on the number you already have before you reply.",
     "suspicious_link": "Do not open the link. Type the official address yourself or use the app.",
     "link_present": "Avoid the link. Open the official app or type the address yourself instead.",

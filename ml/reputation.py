@@ -17,12 +17,18 @@ def host_hash(host: str) -> int:
 
 class HostList:
     def __init__(self, path: Path) -> None:
-        self._hashes = np.load(path, mmap_mode="r")
+        self.hashes = np.load(path, mmap_mode="r")
+        self.as_of = SNAPSHOT_DATE
+
+    def replace(self, hashes: np.ndarray, as_of: str) -> None:
+        """Swap in a newer sorted array. Lookups in progress keep the old one."""
+        self.hashes, self.as_of = hashes, as_of
 
     def __contains__(self, host: str) -> bool:
         value = np.uint64(host_hash(host.removeprefix("www.")))
-        position = int(np.searchsorted(self._hashes, value))
-        return position < len(self._hashes) and self._hashes[position] == value
+        hashes = self.hashes
+        position = int(np.searchsorted(hashes, value))
+        return position < len(hashes) and bool(hashes[position] == value)
 
     def __len__(self) -> int:
-        return len(self._hashes)
+        return len(self.hashes)

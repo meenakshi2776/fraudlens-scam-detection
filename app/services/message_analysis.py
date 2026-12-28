@@ -4,7 +4,7 @@ import re
 
 from app.config import MAX_MESSAGE_CHARS, MIN_MESSAGE_CHARS, RiskSettings
 from app.services.actions import message_actions
-from app.services.indicators import contains_one_time_code, find_indicators
+from app.services.indicators import contains_one_time_code, find_indicators, is_routine_notice
 from app.services.results import Analysis, Indicator
 from app.services.risk import CRITICAL, HIGH, LOW, MEDIUM, categorise, combine_rules, risk_score
 from app.services.url_analysis import URLAnalyser
@@ -14,6 +14,7 @@ from ml.url.parse import InvalidURL
 
 MAX_LINKS = 5
 MIN_KNOWN_WORDS = 0.5
+ROUTINE_FACTOR = 0.7
 UNREADABLE_SUMMARY = (
     "Too little of this message could be understood to rate it. Do not treat it as safe."
 )
@@ -48,6 +49,12 @@ def extract_links(text: str) -> list[str]:
     return list(dict.fromkeys(link for link in links if " " not in link))[:MAX_LINKS]
 
 
+def uses_other_script(text: str) -> bool:
+    """True when most letters are outside the Latin alphabet."""
+    letters = [c for c in text if c.isalpha()]
+    return sum(c > "\u024f" for c in letters) > len(letters) / 2
+
+
 class MessageAnalyser:
     def __init__(self, model: TextModel, urls: URLAnalyser, risk: RiskSettings) -> None:
         self._model = model
@@ -63,9 +70,23 @@ class MessageAnalyser:
 
         rule_score = combine_rules(i.weight for i in indicators)
         score = risk_score(prediction.probability, rule_score, self._risk)
+        notes = []
+        unread_script = uses_other_script(text)
+        if unread_script:
+            # The model was trained on English, so its output means nothing here.
+            score = round(100 * rule_score)
+            notes.append(
+                "The model does not read this script, so only the written rules were used."
+            )
+        elif not indicators and is_routine_notice(text) and all(k["official"] for k in links):
+            score = round(score * ROUTINE_FACTOR)
+            notes.append(
+                "This reads like a routine notice that asks for nothing, so the score is lowered. "
+                "Scammers can copy such notices. Check your balance or order in the official app, "
+                "and never return money because of a message."
+            )
         category = categorise(score, self._risk)
 
-        notes = []
         if contains_one_time_code(text):
             notes.append(
                 "This looks like it contains a one-time code. If you did not request it, someone may "
@@ -73,7 +94,7 @@ class MessageAnalyser:
             )
         reasons = self._uncertainty(text, prediction, rule_score)
         summary = SUMMARIES[category]
-        if category == LOW and prediction.known_word_share < MIN_KNOWN_WORDS:
+        if category == LOW and (unread_script or prediction.known_word_share < MIN_KNOWN_WORDS):
             summary = UNREADABLE_SUMMARY
         return Analysis(
             kind="message",
@@ -143,6 +164,11 @@ class MessageAnalyser:
     @staticmethod
     def _uncertainty(text: str, prediction: TextPrediction, rule_score: float) -> list[str]:
         reasons = []
+        if uses_other_script(text):
+            return [
+                "This language is only partly supported. Common Hindi, Telugu and Tamil scam phrases "
+                "are recognised, but many are not. FraudLens works best in English."
+            ]
         if prediction.word_count < 4:
             reasons.append("The message is very short, so there is little to go on.")
         elif prediction.known_word_share < MIN_KNOWN_WORDS:

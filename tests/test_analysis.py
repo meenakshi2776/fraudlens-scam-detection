@@ -82,3 +82,16 @@ def test_nothing_is_fetched(engine, monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", refuse)
     engine.urls.analyse("http://example.com/some/page")
     engine.messages.analyse("Please look at http://example.com/some/page today")
+
+
+def test_routine_alert_is_low_with_a_caution(engine):
+    result = engine.messages.analyse("Rs.1,250.00 debited from A/c XX4321 to VPA swiggy@icici")
+    assert result.category == LOW
+    assert any("Scammers can copy" in note for note in result.notes)
+
+
+def test_other_scripts_use_rules_only(engine):
+    result = engine.messages.analyse("आपका खाता आज ब्लॉक हो जाएगा, तुरंत KYC अपडेट करें और ओटीपी बताएं")
+    assert result.category in {HIGH, CRITICAL}
+    assert result.uncertain
+    assert result.score == round(100 * result.rule_score)

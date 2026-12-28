@@ -1,6 +1,6 @@
 [project]
 name = "fraudlens"
-version = "1.0.0"
+version = "1.1.0"
 description = "Everyday scam and fraud detection assistant"
 authors = [{ name = "Meenakshi Singanamala" }]
 requires-python = ">=3.12"

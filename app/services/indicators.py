@@ -7,12 +7,14 @@ separate from the model so the interface can show which finding came from where.
 import re
 from dataclasses import dataclass
 
+from app.services.regional_rules import REGIONAL_PATTERNS
 from app.services.results import Indicator
 
 MAX_FRAGMENTS = 3
+MAX_NOTICE_CHARS = 400
 # "Never share your OTP" is advice, not a request.
 NEGATION = re.compile(
-    r"(?:\bnot\b|n[o']?t\b|\bnever\b|\bwithout\b|\bavoid\b|\bbeware\b|\bmat\b|\bnahi\b)[^.!?\n]{0,40}$",
+    r"(?:\bnot\b|n['’]t\b|\b(?:dont|wont|cant|cannot)\b|\bnever\b|\bwithout\b|\bavoid\b|\bbeware\b|\bmat\b|\bnahi\b)[^.!?\n]{0,40}$",
     re.IGNORECASE,
 )
 
@@ -35,6 +37,7 @@ class Rule:
 
 
 def _rule(id, title, explanation, weight, *patterns, respects_negation=False) -> Rule:
+    patterns += REGIONAL_PATTERNS.get(id, ())
     pattern = re.compile("|".join(f"(?:{p})" for p in patterns), re.IGNORECASE)
     return Rule(id, title, explanation, weight, pattern, respects_negation)
 
@@ -119,6 +122,7 @@ RULES = [
         r"\b(?:you(?:'ve|\s+have)?|your\s+\w+(?:\s+\w+)?\s+has)\s+(?:been\s+)?(?:won|win)\b",
         r"\b(?:lottery|lucky\s+(?:draw|winner|customer)|jackpot|sweepstakes?|prize\s+money|cash\s+prize|kbc)\b",
         r"\b(?:claim|collect|redeem)\s+(?:your\s+|the\s+)?(?:\w+\s+){0,2}(?:prize|reward|winnings?|gift|cash|voucher)\b",
+        r"\b(?:rewards?|gifts?|bonus)\s*(?:awaits?|(?:is|are)\s+waiting|(?:to|for)\s+our\s+(?:subscriber|customer|user)s?)",
         r"\bselected\s+(?:as\s+(?:a|the)\s+winner|to\s+receive|for\s+a\s+(?:free|cash))\b",
     ),
     _rule(
@@ -201,6 +205,36 @@ RULES = [
         r"\b(?:mum|mom|dad|papa|mummy)\b[^\n]{0,80}\b(?:new\s+(?:number|phone)|phone\s+(?:is\s+)?(?:broke|broken|lost|smashed)|"
         r"(?:lost|broke|dropped)\s+my\s+phone)\b",
         r"\b(?:this\s+is\s+my|save\s+(?:this|my))\s+new\s+number\b",
+        r"\b(?:mum|mom|dad|papa|mummy)\b[^\n]{0,100}\b(?:using\s+an?\s+(?:old|new|temporary|friend'?s)\s+(?:one|phone|number)|"
+        r"dropped\s+my\s+(?:\w+[\s-])?phone|(?:save|text|message)\s+(?:me\s+on\s+)?this\s+(?:number|#))",
+    ),
+    _rule(
+        "delivery_problem",
+        "Reports a problem with a delivery",
+        "Fake courier messages invent a failed delivery so that you follow a link or pay a fee. "
+        "Check the order in the shop's or courier's own app.",
+        0.25,
+        r"\b(?:parcel|package|deliver(?:y|ies)|shipment|courier)\b[^\n]{0,80}\b(?:on\s+hold|held|could\s+not\s+be|"
+        r"undeliver\w+|failed|missing|stopped|incomplete|incorrect|unable\s+to|cannot\s+(?:find|be)|returned)\b",
+        r"\bschedule\s+a?\s*re-?delivery\b",
+    ),
+    _rule(
+        "payroll_change",
+        "Asks to change where salary or payments go",
+        "Fraudsters pose as staff or suppliers to redirect payments. Confirm in person or on a "
+        "known number.",
+        0.45,
+        r"\b(?:change|update|switch)\b[^.!?\n]{0,20}\bmy\s+(?:direct\s+deposit|dd|payroll|bank(?:ing)?)\b",
+        r"\bchanged\s+my\s+bank\b",
+    ),
+    _rule(
+        "money_bait",
+        "Dangles money behind a button or link",
+        "A surprise refund or credit with a prompt to tap or check is a common way to lead people "
+        "to a fake page.",
+        0.35,
+        r"\b(?:credited|refund|cashback|compensation|grant|eligible)\b[^\n]{0,100}\b(?:(?:check|claim|apply)\s+now|"
+        r"(?:tap|click)\s+(?:here|below|the\s+link|on))\b",
     ),
     _rule(
         "inheritance",
@@ -218,7 +252,8 @@ RULES = [
         "spam filters.",
         0.3,
         r"\b(?:[a-z][.*]){3,}[a-z]?\b",
-        r"[\u200b-\u200d\u2060\ufeff]",
+        # Joiners are normal in Indian scripts and emoji, so they only count between Latin letters.
+        r"[\u200b\u2060\ufeff]|(?<=[a-z])[\u200c\u200d](?=[a-z])",
         r"\b[a-z]*[\u0400-\u04ff]+[a-z]+\b",
         r"\b\d{1,3},[\dO]*O[\dO]*\b",
     ),
@@ -242,6 +277,22 @@ IMPERSONATION = (
     "Contact the organisation using details from its official website or app.",
     0.2,
 )
+NEGATED_INSIDE = re.compile(r"\b(?:never|not|don'?t|mat|nahi)\b|\s(?:न|ना|मत|नहीं)\s", re.IGNORECASE)
+ROUTINE_NOTICE = re.compile(
+    rf"{AMOUNT}[^\n]{{0,60}}\b(?:debited|credited|withdrawn|spent|paid|received|sent|transferred)\b"
+    rf"|\b(?:debited|credited|withdrawn|spent|paid|received|sent|txn|transaction)\b[^\n]{{0,60}}{AMOUNT}"
+    r"|\b(?:shipped|dispatched|out\s+for\s+delivery|(?:was|been|is)\s+delivered|will\s+be\s+delivered)\b"
+    r"|\b(?:recharge|payment)\b[^.\n]{0,60}\b(?:successful(?:ly)?|completed)\b"
+    rf"|\b\d{{4,8}}\s+is\s+(?:your|the)\b[^.\n]{{0,40}}\b{CODE_WORDS}\b"
+    rf"|\b{CODE_WORDS}\b[^.\n]{{0,60}}\bis\s+\d{{4,8}}\b",
+    re.IGNORECASE,
+)
+# Any of these turns a notice into a prompt to act.
+CALL_TO_ACTION = re.compile(
+    r"\b(?:click|tap|check\s+now|claim|verify|call|contact|whats\s?app)\b[^\n]{0,40}(?<!\d)(?:\+?91[\s-]?)?[6-9]\d{4}\s?\d{5}\b"
+    r"|\b(?:click|tap|check\s+now|claim|reply)\b|<(?:URL|PHONE_NUMBER)>",
+    re.IGNORECASE,
+)
 ONE_TIME_CODE = re.compile(
     rf"\b\d{{4,8}}\b[^.!?\n]{{0,40}}\b{CODE_WORDS}\b|\b{CODE_WORDS}\b[^.!?\n]{{0,60}}\b\d{{4,8}}\b",
     re.IGNORECASE,
@@ -253,9 +304,7 @@ def _find(rule: Rule, text: str) -> tuple[str, ...]:
     for match in rule.pattern.finditer(text):
         # The prefix is included because the negation may sit inside the match itself.
         before = text[max(0, match.start() - 60) : match.start()]
-        if rule.respects_negation and (
-            NEGATION.search(before) or re.search(r"\b(?:never|not|don'?t)\b", match[0], re.I)
-        ):
+        if rule.respects_negation and (NEGATION.search(before) or NEGATED_INSIDE.search(match[0])):
             continue
         fragment = match[0].strip()
         if fragment and fragment.lower() not in (f.lower() for f in fragments):
@@ -273,6 +322,15 @@ def find_indicators(text: str) -> list[Indicator]:
     if organisation and any(i.id in PRESSURE_RULES for i in found):
         found.append(Indicator(*IMPERSONATION, (organisation[0],)))
     return found
+
+
+def is_routine_notice(text: str) -> bool:
+    """A bank, delivery, recharge or OTP notice that asks for nothing."""
+    return (
+        len(text) <= MAX_NOTICE_CHARS
+        and bool(ROUTINE_NOTICE.search(text))
+        and not CALL_TO_ACTION.search(text)
+    )
 
 
 def contains_one_time_code(text: str) -> bool:

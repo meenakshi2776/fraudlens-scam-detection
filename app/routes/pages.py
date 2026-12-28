@@ -9,7 +9,7 @@ from fastapi.templating import Jinja2Templates
 from app.config import MAX_MESSAGE_CHARS, ROOT
 from app.examples import EXAMPLES
 from app.services.indicators import RULES
-from ml.reputation import MODELS_DIR, SNAPSHOT_DATE
+from ml.reputation import MODELS_DIR
 
 DISCLAIMER = (
     "FraudLens provides automated risk indicators and educational safety guidance. It cannot "
@@ -75,7 +75,7 @@ def how_it_works(request: Request):
         metrics=METRICS,
         risk=request.app.state.settings.risk,
         rules=RULES,
-        snapshot=SNAPSHOT_DATE,
+        snapshot=request.app.state.engine.urls.known_phishing.as_of,
     )
 
 
